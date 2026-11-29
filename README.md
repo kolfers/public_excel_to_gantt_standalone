@@ -58,6 +58,7 @@ Rows without a title are skipped (and kept in the file). Missing or unreadable d
   - *Board*: a kanban board by status or priority; drag a card to change it; hide and reorder the columns with Panels ▾ or by dragging a column title, restore the default layout with **Reset view**, and create your own statuses with + New status (or Custom… in a task's Status list); the coloured edge of each card shows its phase or category (Settings).
   - *Matrix*: urgency by importance, in four quadrants; the coloured edge of each card shows its phase or category (Settings); drag a card to change its priority or due date; Done tasks are shown (hide them with the Active or Status filter); dropping a Done task on Do or Delegate explains why it can't go there and offers to hide Done tasks; **Reset view** restores the default rules.
 - **Reorganise in the left panel:** drag a task onto another category to move it there, a category onto another phase, or a phase above or below another to reorder the phases (one undo step each). If the task has linked tasks (parents or children), you are asked whether to move them too; choose a default in Settings → Dependencies.
+- **Rename, merge, move or delete a phase or category:** Hover a phase or category row and click ✎ (or press r) to rename it, move a category to another phase, or delete it with its tasks. Renaming to a name that already exists (capitals don't matter) offers to merge the two (for a category that exists only under another phase: move into it, rename only, or keep both). + adds a task to that phase or category. Every change can be undone with Ctrl+Z.
 - **Collapsed phases and categories:** in the Timeline and Dependencies charts a collapsed category shows **show category: Category**, and with Phase rows in the chart off a collapsed phase shows **show phase: Phase**; click it to expand.
 - **Counts and filters in the left panel:** phase and category rows count their active, overdue and done tasks; turning on a filter opens the closed groups that contain matches.
 - **Order:** in Timeline and Dependencies the **Order** button (next to the New Task button) sets how tasks are ordered within each category. Tick the criteria to use (priority, days late, dates, urgency, progress, status and more), flip each between ascending and descending and drag them into priority order; keep tasks with a shared parent or child (direct, or the start or end of their chain) together; use one order for both views or one each. It is saved in this browser, not in the Excel file, and Reset to default restores today's order (priority, days late, start date).
@@ -79,7 +80,7 @@ Rows without a title are skipped (and kept in the file). Missing or unreadable d
 
 - **Save Excel** (Ctrl+S) writes your changes into the original workbook, keeping its formatting and Excel Tables, and appends a snapshot to the `Log` sheet. In Chrome and Edge a file opened with **Open Excel file** or **Recent** is saved in place; a dropped file or another browser downloads a copy instead. The message after saving shows the exact name of the downloaded file. Without file access the status under the plan name says **Downloaded** and the time, so you know the opened file was not changed.
 - A new empty chart asks for a plan name the first time you save; that name is used for the downloaded file (characters a file name can't hold are removed).
-- **Excel settings** (hover panel, Table columns, Board, Matrix and Roadmap layout, custom statuses, ...) are stored in the workbook's hidden `Gantt Settings` sheet, so everyone who opens the file sees the same layout. Personal settings (theme, palette, zoom, filters, compact rows, colour by, status indicators, ...) stay in your browser.
+- **Excel settings** (hover panel, Table columns, Board, Matrix and Roadmap layout, custom statuses with their colour and what they count as, ...) are stored in the workbook's hidden `Gantt Settings` sheet, so everyone who opens the file sees the same layout. Personal settings (theme, palette, zoom, filters, compact rows, colour by, status indicators, ...) stay in your browser.
 - **Auto-save** (optional, Chrome / Edge) saves the planning sheet about a second and a half after each edit.
 - If a save fails the app retries three times, then shows **Not saved** and opens a dialog with tips and Retry, Save as... and Download copy. The most common cause is the file being open in Excel: close it there and click Retry. A recovery copy is kept in your browser, and the app offers to restore it the next time you open that file, with a list of what changed.
 - If the file changed on disk (for example you edited it in Excel), the app merges the changes and asks only about fields that conflict. When you switch back to the app, a short message says how many tasks were updated from the file. With unsaved edits it says what changed in the file and asks whether to merge now; if you choose Not now, the status shows File changed with a Review button.
@@ -99,6 +100,21 @@ Version 3 is a rewrite and opens your v2 workbooks, with these differences:
 Your data stays on your machine. The app makes no network requests; fonts and the Excel library are inlined in the page. Recent files, view settings and recovery copies are stored only in your browser.
 
 ## Changelog
+
+### v3.0.138 — 29 Nov 2026
+
+- The guide, the Info panel and the tour now explain how to rename, merge, move and delete phases and categories.
+- Merging a phase or category into another now keeps the target in its place instead of moving it to where the merged one was.
+- Phase and category names that differ only in capitals or spaces are now treated as the same name, so you no longer get "Planning" and "PLANNING" side by side.
+- Renaming, merging, moving or deleting a phase or category now confirms what changed, and Keep both shows the new name before you choose.
+- Renaming, merging, moving or deleting a phase or category now keeps your filters and collapsed rows in step, so the chart no longer goes empty.
+- The phase and category dialogs now show the group and its size, refuse an empty name, and Cancel in Move… goes back to the dialog.
+- Renaming a category to a name used in other phases now asks which phase to move into, and never picks one for you.
+- Deleting a phase or category now shows which tasks go and which links break, starts on Cancel, and reminds you that Ctrl+Z undoes it.
+- Status filters show each status's colour, and the legend no longer cuts items off: the rest are under "+N more".
+- Custom statuses can count as Not started, In progress or Done: a task set to "Cancelled" (Done) is no longer shown as late or overdue.
+- A status typed in Custom… is now kept when you save the task without pressing Enter.
+- A task without a status is now called "Not started" everywhere, and the legend writes "On Track" and "On Hold" like the rest of the app.
 
 ### v3.0.126 — 25 Nov 2026
 
@@ -292,7 +308,7 @@ Your data stays on your machine. The app makes no network requests; fonts and th
 - Clicking the Info button again now closes the Info panel.
 
 ### v3.0.11 — 7 Oct 2026
-- **Custom statuses.** Pick Custom… in a task's Status list, or + New status in the Board's Panels menu, to create your own status. Each gets its own colour and is saved in the Excel file.
+- **Custom statuses.** Pick Custom… in a task's Status list, or + New status in the Board's Panels menu, to create your own status: type the name and press Enter, or just save the task. Each gets its own colour and is saved in the Excel file. Under the name box, "Counts as" says what the status means: Not started, In progress (the default) or Done. A task with a status that counts as Done (for example "Cancelled") is never shown as late or overdue and counts as finished in the phase badges, Completed tasks, summaries and slides; its progress stays as you set it. Such a status is marked with a ✓ in the legend and on the Board panel title. Names like Cancelled, Closed or Completed start on Done; you can change it before pressing Enter.
 - **Board by status or priority.** The Board can now show a column per priority instead of per status, and Panels ▾ lets you hide and reorder the columns; Swimlanes is now a dropdown.
 
 ### v3.0.9 — 6 Oct 2026
