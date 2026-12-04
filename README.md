@@ -101,6 +101,10 @@ Your data stays on your machine. The app makes no network requests; fonts and th
 
 ## Changelog
 
+### v3.0.139 — 4 Dec 2026
+
+- The open-file error now says when the browser refuses file access.
+
 ### v3.0.138 — 29 Nov 2026
 
 - The guide, the Info panel and the tour now explain how to rename, merge, move and delete phases and categories.
