@@ -101,6 +101,10 @@ Your data stays on your machine. The app makes no network requests; fonts and th
 
 ## Changelog
 
+### v3.0.141 — 11 Dec 2026
+
+- Programs that embed the app can start a new, empty plan in a file they provide, and can open their start-up file with auto-save on.
+
 ### v3.0.139 — 4 Dec 2026
 
 - The open-file error now says when the browser refuses file access.
