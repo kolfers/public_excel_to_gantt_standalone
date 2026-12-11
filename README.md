@@ -101,6 +101,11 @@ Your data stays on your machine. The app makes no network requests; fonts and th
 
 ## Changelog
 
+### v3.0.143 — 11 Dec 2026
+
+- Programs that embed the app can turn [[links]] in task titles and descriptions into clickable links, with suggestions while typing.
+- Programs that embed the app can add a task to the open plan and jump to a task.
+
 ### v3.0.141 — 11 Dec 2026
 
 - Programs that embed the app can start a new, empty plan in a file they provide, and can open their start-up file with auto-save on.
