@@ -13,7 +13,7 @@ Desktop browsers only (Chrome or Edge recommended; see [Saving](#saving)).
 2. Click **Open Excel file**, or drop an `.xlsx` / `.xlsm` file onto the drop box. Your two most recent files are listed under **Recent** (Chrome / Edge). Use **Try styles** above the drop box to pick dark or light mode and a colour palette.
 3. The chart renders immediately. Files that aren't Excel workbooks, or can't be read, are refused with a message saying what to do.
 
-No plan yet? Click **Try example chart**, **Start an empty chart** (the app asks you for your first task, and for a name when you first save), or **Download template**. **Download the app (one HTML file, works offline)** saves this page as a single file you can keep.
+No plan yet? Click **Try example chart**, **Start an empty chart** (the app asks you for your first task, and for a name when you first save), or **Download template** (a workbook with the column names, a note on each, and two example rows to replace). **Download the app (one HTML file, works offline)** saves this page as a single file you can keep.
 
 The example chart opens with a short guided tour of the main features. **Stop tour** ends it, **Don't show again** switches it off (turn it back on in Settings), and the tour button (the signpost at the right end of the nav row) replays the tour for the view you are in. In the views other than the Timeline it gives a short tour of just that view; **Full tour** on its cards shows everything. It also points out undo (Ctrl+Z), the shortcut sheet (?) and where Compare snapshots come from.
 
@@ -27,7 +27,9 @@ The workbook can have three sheets:
 | `Log` (or `Sheet2`, `Sheet 2`) | Snapshot history, written by the app |
 | `Gantt Settings` (hidden) | Plan settings shared by everyone who opens the file, written by the app (see [Saving](#saving)). Do not edit it by hand. |
 
-Only **Title** is required. Header names are matched case-insensitively. Columns you add yourself are kept and written back untouched.
+A workbook the app creates (template, example, Save as new file) is set up for Excel: bold frozen header with filter buttons, fitted column widths, Status and Priority dropdowns and a 0–100 Progress rule. Your own workbooks are never restyled.
+
+Only **Title** is required. Header names are matched case-insensitively. Columns you add yourself are kept and written back untouched. Formulas in task columns (for example `End Date` = `Start Date` + 10) are kept as long as you do not change that value in the app; if you do, the cell gets the new value instead of the formula and the save message tells you which one (new tasks always get plain values).
 
 | Column | Description |
 |---|---|
@@ -35,12 +37,12 @@ Only **Title** is required. Header names are matched case-insensitively. Columns
 | `Phase` | Top-level group. Default `Phase 1`. |
 | `Category` | Group within a phase. Default `Category 1`. |
 | `Title` | **Required.** Add `(milestone)` to mark a milestone. |
-| `Status` | `Done`, `On Track`, `Behind`, `Waiting`, `On Hold`. |
-| `Start Date`, `End Date` | Optional: a task with no dates starts today and ends 6 days later; with one date, the other is set 6 days away. `DD-Mon-YYYY` (for example `12-Mar-2026`), `YYYY-MM-DD` or a real Excel date. Text like `12/03/2026` is read day first (12 March); the Import report lists such dates so you can check them. |
+| `Status` | `Done`, `On Track`, `Behind`, `Waiting`, `On Hold`. Empty (or `none` / `Not started`) means Not started. |
+| `Start Date`, `End Date` | Optional: a task with no dates starts today and ends 6 days later; with one date, the other is set 6 days away. `DD-Mon-YYYY` (for example `12-Mar-2026`), `YYYY-MM-DD` or a real Excel date (workbooks the app creates use real Excel dates, so Excel sorts and filters them as dates). Text like `12/03/2026` is read day first (12 March); the Import report lists such dates so you can check them. |
 | `Progress` | 0-100. |
-| `Priority` | `High`, `Medium` or `Low`. |
-| `Dependency` | IDs of the tasks this one depends on, separated by commas. A task title also works and is converted to the ID. |
-| `Owner` | Person responsible. Can be filtered and used for grouping. |
+| `Priority` | `High`, `Medium` or `Low` (any case: `high` is read as High). |
+| `Dependency` | IDs of the tasks this one depends on, separated by commas, semicolons or line breaks (spaces too when every part is a task ID or title). A task title also works and is converted to the ID. The cell is written back with commas only when that task's dependencies change. |
+| `Owner` | Person responsible. Can be filtered and used for grouping. Added to the file the first time a task gets an owner. |
 | `Tags` | Comma-separated labels. |
 | `Description` | Free text. |
 | `Subtasks` | Optional checklist: one line per subtask, `- [ ] text` (open) or `- [x] text` (done). |
@@ -82,11 +84,13 @@ Rows without a title are skipped (and kept in the file). Missing or unreadable d
 
 ## Saving
 
-- **Save** (Ctrl+S) writes your changes into the original workbook, keeping its formatting and Excel Tables, and appends a snapshot to the `Log` sheet. In Chrome and Edge a file opened with **Open Excel file** or **Recent** is saved in place; a dropped file or another browser downloads a copy instead. The message after saving shows the exact name of the downloaded file. Without file access the status under the plan name says **Downloaded** and the time, so you know the opened file was not changed.
+- **Save** (Ctrl+S) writes your changes into the original workbook, keeping its formatting, Excel Tables and formulas you did not change (a formula whose value you changed in the app becomes a value, and the message says so), and appends a snapshot to the `Log` sheet. In Chrome and Edge a file opened with **Open Excel file** or **Recent** is saved in place; a dropped file or another browser downloads a copy instead. The message after saving shows the exact name of the downloaded file. Without file access the status under the plan name says **Downloaded** and the time, so you know the opened file was not changed.
+- Task cells you didn't change in the app are left exactly as they are: empty Status, Priority and Progress cells stay empty.
 - A new empty chart asks for a plan name the first time you save; that name is used for the downloaded file (characters a file name can't hold are removed).
 - **Excel settings** (Table columns, Board, Matrix and Roadmap layout, custom statuses with their colour and what they count as, ...) are stored in the workbook's hidden `Gantt Settings` sheet, so everyone who opens the file sees the same layout. Personal settings (theme, palette, zoom, filters, compact rows and everything in the Display panel, ...) stay in your browser and never change the Excel file.
 - **Auto-save** (optional, Chrome / Edge) saves the planning sheet about a second and a half after each edit.
 - If a save fails the app retries three times, then shows **Not saved** and opens a dialog with tips and Retry, Save as... and Download copy. The most common cause is the file being open in Excel: close it there and click Retry. A recovery copy is kept in your browser, and the app offers to restore it the next time you open that file, with a list of what changed.
+- If your workbook can't be updated in place, **Save as new file** and **Download copy** warn first and then make a new workbook that keeps your tasks, comments, change history and snapshots, and your other sheets (values only). Colours, column widths, Excel Tables, formulas and macros are not kept.
 - If the file changed on disk (for example you edited it in Excel), the app merges the changes and asks only about fields that conflict. When you switch back to the app, a short message says how many tasks were updated from the file. With unsaved edits it says what changed in the file and asks whether to merge now; if you choose Not now, the status shows File changed with a Review button.
 - Opening the same file in a second tab shows a warning and pauses auto-save there until the other tab is closed; the status line shows "Auto-save paused" meanwhile, and Save still works.
 - `.xlsm` files are saved in place with their macros kept. Only if the workbook cannot be patched safely does the app offer a new `.xlsx` copy (without macros).
@@ -104,6 +108,16 @@ Version 3 is a rewrite and opens your v2 workbooks, with these differences:
 Your data stays on your machine. The app makes no network requests; fonts and the Excel library are inlined in the page. Recent files, view and display settings and recovery copies are stored only in your browser.
 
 ## Changelog
+
+### v3.0.179 — 14 Dec 2026
+
+- New workbooks now have a bold, frozen header with filter buttons, fitted column widths and Status / Priority dropdowns.
+- New workbooks (template, example, Save as new file) now store dates as real Excel dates, use plain column headers with a note on each, and the template has two example rows.
+- Priority typed in lower or upper case in Excel (high, HIGH) is now read as High, Medium or Low.
+- Dependencies separated by semicolons or line breaks in Excel (T-001; T-002) are now understood.
+- Save as new file and Download copy now keep your change history, snapshots and other sheets, and Download copy warns before it has to make a new workbook.
+- Workbooks with formulas in task columns (for example End Date = Start Date + 10) now save in place; formulas you don't change are kept, and the save message tells you when a change replaced one.
+- Saving no longer writes "none" into empty Status cells or fills in cells you didn't change, and the Owner column is only added once a task has an owner.
 
 ### v3.0.172 — 13 Dec 2026
 
