@@ -89,6 +89,7 @@ Rows without a title are skipped (and kept in the file). Missing or unreadable d
 - A new empty chart asks for a plan name the first time you save; that name is used for the downloaded file (characters a file name can't hold are removed).
 - **Excel settings** (Table columns, Board, Matrix and Roadmap layout, custom statuses with their colour and what they count as, ...) are stored in the workbook's hidden `Gantt Settings` sheet, so everyone who opens the file sees the same layout. Personal settings (theme, palette, zoom, filters, compact rows and everything in the Display panel, ...) stay in your browser and never change the Excel file.
 - **Auto-save** (optional, Chrome / Edge) saves the planning sheet about a second and a half after each edit.
+- If a workbook can't be saved in place (a protected sheet, merged cells in the task rows, a formula in the ID column), the **Import report** says so when you open it, with the way out (for example Unprotect Sheet in Excel). The first time a save is refused, a dialog **Can't save into this file** explains it and offers Save as new file and Download copy; the status then reads "Can't save into file · Why?". Auto-save stops until you act.
 - If a save fails the app retries three times, then shows **Not saved** and opens a dialog with tips and Retry, Save as... and Download copy. The most common cause is the file being open in Excel: close it there and click Retry. A recovery copy is kept in your browser, and the app offers to restore it the next time you open that file, with a list of what changed.
 - If your workbook can't be updated in place, **Save as new file** and **Download copy** warn first and then make a new workbook that keeps your tasks, comments, change history and snapshots, and your other sheets (values only). Colours, column widths, Excel Tables, formulas and macros are not kept.
 - If the file changed on disk (for example you edited it in Excel), the app merges the changes and asks only about fields that conflict. When you switch back to the app, a short message says how many tasks were updated from the file. With unsaved edits it says what changed in the file and asks whether to merge now; if you choose Not now, the status shows File changed with a Review button. When you open a file that was changed outside the app since your last save, a message says what changed (for example "3 tasks changed (2 dates, 1 status), 1 task added") with a Show changes button that compares the plan with that save.
@@ -108,6 +109,12 @@ Version 3 is a rewrite and opens your v2 workbooks, with these differences:
 Your data stays on your machine. The app makes no network requests; fonts and the Excel library are inlined in the page. Recent files, view and display settings and recovery copies are stored only in your browser.
 
 ## Changelog
+
+### v3.0.211 — 17 Dec 2026
+
+- When a workbook can't be saved in place (a protected sheet, merged cells), the app now says so when the file opens and explains it in a dialog the first time a save fails, also in Obsidian.
+- Focus view: the Plan tray title now sits at the top of the tray; the space above it only appears while filter chips are shown.
+- New Settings → Statuses: rename, merge, recolour or delete your own statuses, keep statuses typed in Excel, all undoable.
 
 ### v3.0.208 — 17 Dec 2026
 
@@ -430,7 +437,7 @@ Your data stays on your machine. The app makes no network requests; fonts and th
 - Clicking the Info button again now closes the Info panel.
 
 ### v3.0.11 — 7 Oct 2026
-- **Custom statuses.** Pick Custom… in a task's Status list, or + New status in the Board's Panels menu, to create your own status: type the name and press Enter, or just save the task. Each gets its own colour and is saved in the Excel file. Under the name box, "Counts as" says what the status means: Not started, In progress (the default) or Done. A task with a status that counts as Done (for example "Cancelled") is never shown as late or overdue and counts as finished in the phase badges, Completed tasks, summaries and slides; its progress stays as you set it. Such a status is marked with a ✓ in the legend and on the Board panel title. Names like Cancelled, Closed or Completed start on Done; you can change it before pressing Enter.
+- **Custom statuses.** Pick Custom… in a task's Status list, or + New status in the Board's Panels menu, to create your own status: type the name and press Enter, or just save the task. Pick its colour (eight to choose from) and it is saved in the Excel file. To tidy up later, open Settings → Statuses (or Panels ▾ → Manage statuses… on the Board): rename a status (every task using it changes, and a name that is another status merges the two), change its colour or Counts as, delete it (you choose where its tasks move), or keep a status that was typed in Excel. Each change can be undone with the Undo button in the message or Ctrl+Z. Under the name box, "Counts as" says what the status means: Not started, In progress (the default) or Done. A task with a status that counts as Done (for example "Cancelled") is never shown as late or overdue and counts as finished in the phase badges, Completed tasks, summaries and slides; its progress stays as you set it. Such a status is marked with a ✓ in the legend and on the Board panel title. Names like Cancelled, Closed or Completed start on Done; you can change it before pressing Enter.
 - **Board by status or priority.** The Board can now show a column per priority instead of per status, and Panels ▾ lets you hide and reorder the columns; Swimlanes is now a dropdown.
 
 ### v3.0.9 — 6 Oct 2026
